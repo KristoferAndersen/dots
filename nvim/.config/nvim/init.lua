@@ -17,4 +17,6 @@ require("lazy").setup({
 	},
 	install = { colorscheme = { "default" } },
 	checker = { enabled = false },
+	-- No plugin needs luarocks; skips the hererocks bootstrap.
+	rocks = { enabled = false },
 })

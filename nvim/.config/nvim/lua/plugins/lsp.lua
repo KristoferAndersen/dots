@@ -73,14 +73,15 @@ return {
             end, { desc = "Kill gopls daemon and restart" })
 
             -- Editor module resolution for gopls:
-            --   default "readonly" -> resolve from the module cache and ignore
+            --   host -> "readonly": resolve from the module cache and ignore
             --     vendor/ (so vendor drift never breaks gopls), but never let
             --     gopls write go.mod/go.sum. Run `go mod tidy` yourself.
-            --   air-gapped container (private deps only in vendor/): export
-            --     GOPLS_MOD=vendor so gopls can still resolve private imports.
-            --   GOPLS_MOD=mod re-enables auto-editing of go.mod if you want it.
+            --   devcontainer (/.dockerenv) -> "vendor": no creds for private
+            --     modules, they exist only in vendor/.
+            --   GOPLS_MOD overrides either; "mod" re-enables go.mod editing.
             -- Real builds/CI use vendor regardless (go defaults to -mod=vendor).
-            local go_mod = vim.env.GOPLS_MOD or "readonly"
+            local in_container = (vim.uv or vim.loop).fs_stat("/.dockerenv") ~= nil
+            local go_mod = vim.env.GOPLS_MOD or (in_container and "vendor" or "readonly")
 
             local go_dir_filters = {
                 "-**/.worktrees",

@@ -3,6 +3,11 @@ return {
     "echasnovski/mini.icons",
     event = "VeryLazy",
     opts = {},
+    -- which-key and others look for nvim-web-devicons; mini.icons can stand in.
+    config = function(_, opts)
+      require("mini.icons").setup(opts)
+      require("mini.icons").mock_nvim_web_devicons()
+    end,
   },
 
   {
