@@ -30,6 +30,22 @@ opt.undofile = true
 opt.splitbelow = true
 opt.splitright = true
 opt.clipboard = "unnamedplus"
+-- Devcontainer has no clipboard tool. Yanks go out via OSC 52 through tmux to
+-- the terminal (needs `set -g set-clipboard on` in tmux). Pastes do NOT query
+-- the terminal: Alacritty ignores OSC 52 reads (osc52 = "OnlyCopy"), which made
+-- every `p` stall. They read the unnamed register instead; paste from the host
+-- clipboard with Cmd+V. Host keeps auto-detection (pbcopy/pbpaste).
+if (vim.uv or vim.loop).fs_stat("/.dockerenv") then
+	local osc52 = require("vim.ui.clipboard.osc52")
+	local function paste()
+		return { vim.fn.split(vim.fn.getreg('"'), "\n"), vim.fn.getregtype('"') }
+	end
+	vim.g.clipboard = {
+		name = "osc52-copy",
+		copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+		paste = { ["+"] = paste, ["*"] = paste },
+	}
+end
 opt.mouse = "a"
 opt.updatetime = 250
 opt.timeoutlen = 300
