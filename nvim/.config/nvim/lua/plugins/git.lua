@@ -27,4 +27,40 @@ return {
     "tpope/vim-fugitive",
     cmd = { "Git", "G" },
   },
+
+  -- Tabbed multi-file diff / file history (no credentials needed)
+  {
+    "sindrets/diffview.nvim",
+    cmd = { "DiffviewOpen", "DiffviewClose", "DiffviewFileHistory", "DiffviewToggleFiles" },
+    keys = {
+      { "<leader>gd", "<cmd>DiffviewOpen<cr>", desc = "Diff working tree" },
+      { "<leader>gD", "<cmd>DiffviewOpen origin/HEAD...HEAD --imply-local<cr>", desc = "Diff branch vs base (PR view)" },
+      { "<leader>gh", "<cmd>DiffviewFileHistory %<cr>", desc = "File history" },
+      { "<leader>gH", "<cmd>DiffviewFileHistory<cr>", desc = "Repo history" },
+      { "<leader>gq", "<cmd>DiffviewClose<cr>", desc = "Close diffview" },
+    },
+    opts = {},
+  },
+
+  -- GitHub PRs / issues / reviews (shells out to `gh`; host only)
+  {
+    "pwntester/octo.nvim",
+    cmd = "Octo",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-telescope/telescope.nvim",
+    },
+    keys = {
+      { "<leader>gp", "<cmd>Octo pr list<cr>", desc = "PR list" },
+      { "<leader>gP", "<cmd>Octo pr search<cr>", desc = "PR search" },
+      { "<leader>gr", "<cmd>Octo review start<cr>", desc = "Start PR review" },
+      { "<leader>gR", "<cmd>Octo review resume<cr>", desc = "Resume PR review" },
+      { "<leader>gs", "<cmd>Octo review submit<cr>", desc = "Submit PR review" },
+      { "<leader>gc", "<cmd>Octo review comments<cr>", desc = "Pending review comments" },
+    },
+    opts = {
+      picker = "telescope",
+      enable_builtin = true, -- plain :Octo opens a command picker
+    },
+  },
 }
