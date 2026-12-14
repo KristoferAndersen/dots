@@ -50,7 +50,6 @@ return {
             local lint = require("lint")
             lint.linters_by_ft = {
                 python = { "ruff" },
-                markdown = { "markdownlint" },
             }
             vim.api.nvim_create_autocmd({ "BufWritePost", "BufReadPost" }, {
                 callback = function()
