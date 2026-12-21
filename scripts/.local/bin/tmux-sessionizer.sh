@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 
 # Directories to search for projects
-search_dirs=${SESSIONIZER_SEARCH_DIRS:=(~/dev/work ~/dev/personal)}
+# Override with SESSIONIZER_SEARCH_DIRS (space-separated, absolute paths)
+if [[ -n $SESSIONIZER_SEARCH_DIRS ]]; then
+    read -ra search_dirs <<< "$SESSIONIZER_SEARCH_DIRS"
+else
+    search_dirs=(~/dev/work ~/dev/personal)
+fi
 
 if [[ $# -eq 1 ]]; then
     selected=$1
