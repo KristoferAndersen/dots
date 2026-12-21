@@ -110,8 +110,6 @@ return {
                     },
                 },
                 pyright = {},
-                ruff = {},
-                jdtls = {},
                 jsonls = {
                     settings = {
                         json = {
@@ -123,8 +121,6 @@ return {
                 bashls = {},
                 ts_ls = {},
                 angularls = {},
-                marksman = {},
-                helm_ls = {},
                 gopls = {
                     -- timeout=0: the auto-started daemon stays alive after the
                     -- last editor detaches, keeping the metadata graph warm.
